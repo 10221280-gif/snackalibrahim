@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>ساندوش الابراهيم</title>
+  <style>
+    /* عام */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff8f0;
+      color: #333;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff6f3c, #ff9066);
+      color: white;
+      padding: 25px 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      font-size: 2.2em;
+      margin-bottom: 5px;
+    }
+    header p {
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+
+    /* الأزرار */
+    nav {
+      margin: 15px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    nav button {
+      background: white;
+      color: #ff6f3c;
+      border: none;
+      padding: 10px 20px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav button:hover, nav button.active {
+      background: #ff6f3c;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* الأقسام */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 30px;
+      justify-items: center;
+    }
+    .menu.hidden {
+      display: none;
+    }
+
+    /* الأصناف */
+    .dish {
+      background: white;
+      width: 100%;
+      max-width: 250px;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .dish:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    /* العنوان داخل الأقسام */
+    .menu h2 {
+      width: 100%;
+      grid-column: 1 / -1;
+      margin-bottom: 20px;
+      font-size: 1.5em;
+      color: #ff6f3c;
+    }
+
+    footer {
+      background: #ff6f3c;
+      color: white;
+      padding: 15px 0;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    /* متجاوب */
+    @media (max-width: 500px) {
+      nav button {
+        padding: 8px 12px;
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ساندوش الابراهيم</h1>
+  <p>نتيمز بلقمتنا، رطعمتنا هيه بتكي عنا</p>
+</header>
+
+<nav>
+  <button onclick="showSection('sandwich')">السندوش</button>
+  <button onclick="showSection('snack')">السناك</button>
+  <button onclick="showSection('burger')">البرغر</button>
+  <button onclick="showSection('offers')">العروضات</button>
+  <button onclick="showSection('shawarma')">الشورما</button>
+  <button onclick="showSection('drinks')">المشروبات</button>
+  <button onclick="showSection('potato')">البطاطا</button>
+  <button onclick="showSection('extras')">الإضافات</button>
+</nav>
+
+<!-- الأقسام -->
+<section id="sandwich" class="menu hidden">
+  <h2>🥙 السندوش</h2>
+  <div class="dish">نقانق – 270000</div>
+  <div class="dish">سجق – 270000</div>
+  <div class="dish">طاوق – 250000</div>
+  <div class="dish">بطاطا – 120000</div>
+  <div class="dish">كرسبي – 250000</div>
+  <div class="dish">فهيتا – 350000</div>
+  <div class="dish">زنغر – 300000</div>
+  <div class="dish">تشيز طاوق – 350000</div>
+</section>
+
+<section id="snack" class="menu hidden">
+  <h2>🍽️ السناك</h2>
+  <div class="dish">صحن كريزي كسبي – 300000</div>
+  <div class="dish">بروستد – 1000000</div>
+  <div class="dish">كرسبي – 540000</div>
+  <div class="dish">شورما – 540000</div>
+  <div class="dish">فهيتا – 350000</div>
+  <div class="dish">كبة مشويه دزدينه – 1000000</div>
+  <div class="dish">كبه مقليه دزدينة – 600000</div>
+  <div class="dish">صحن ورق عنب – 300000</div>
+  <div class="dish">نص كيلو ورق عنب – 600000</div>
+  <div class="dish">٦ قطع موزريلا ستكس – 300000</div>
+  <div class="dish">نص فروج بروستد – 550000</div>
+  <div class="dish">فروج فحم – 900000</div>
+</section>
+
+<section id="burger" class="menu hidden">
+  <h2>🍔 البرغر</h2>
+  <div class="dish">غولد برغر – 400000</div>
+  <div class="dish">برغر لحم – 300000</div>
+  <div class="dish">برغر دجاج – 250000</div>
+  <div class="dish">برغر سكلوب – 400000</div>
+  <div class="dish">تشيز برغر – 360000</div>
+  <div class="dish">دبل برغر – 400000</div>
+  <div class="dish">براهيم برغر – 400000</div>
+</section>
+
+<section id="offers" class="menu hidden">
+  <h2>🔥 العروضات</h2>
+  <div class="dish">عرض العيلة – 2000000</div>
+  <div class="dish">عرض فهيتا تركيه – 700000</div>
+  <div class="dish">عرض ١٠ كرسبي ١٠ بروستد – 2000000</div>
+  <div class="dish">عرض ٥ كرسبي ٥ بروستد وجبة عربي مقطع – 1500000</div>
+</section>
+
+<section id="shawarma" class="menu hidden">
+  <h2>🌯 الشورما</h2>
+  <div class="dish">شورما دجاج كبير – 200000</div>
+  <div class="dish">شورما دجاج صغير – 150000</div>
+  <div class="dish">شورما لحم كبير – 300000</div>
+  <div class="dish">شورما لحم صغير – 180000</div>
+  <div class="dish">شورما تركية دجاج – 400000</div>
+  <div class="dish">شورما تركية لحمة – 450000</div>
+</section>
+
+<section id="drinks" class="menu hidden">
+  <h2>🥤 المشروبات</h2>
+  <div class="dish">بيبسي صغير – 60000</div>
+  <div class="dish">بيبسي تنك – 70000</div>
+  <div class="dish">بيبسي زجاج – 30000</div>
+  <div class="dish">بيبسي لتر وربع – 130000</div>
+  <div class="dish">Zeecola تنك – 50000</div>
+  <div class="dish">Zee cola لتر – 100000</div>
+  <div class="dish">ماء صغير – 30000</div>
+  <div class="dish">ماء كبير – 40000</div>
+</section>
+
+<section id="potato" class="menu hidden">
+  <h2>🍟 البطاطا</h2>
+  <div class="dish">علبة صغيرة – 100000</div>
+  <div class="dish">علبة وسط – 200000</div>
+  <div class="dish">علبة كبيرة – 300000</div>
+</section>
+
+<section id="extras" class="menu hidden">
+  <h2>✨ الإضافات</h2>
+  <div class="dish">علبة صوص صغيرة – 50000</div>
+  <div class="dish">علبة صوص كبيرة – 100000</div>
+</section>
+
+<footer>
+  © 2025 ساندوش الابراهيم
+</footer>
+
+<script>
+  function showSection(sectionId) {
+    // إخفاء جميع الأقسام
+    let sections = document.querySelectorAll('.menu');
+    sections.forEach(sec => sec.classList.add('hidden'));
+
+    // إزالة خاصية hidden من القسم المطلوب
+    document.getElementById(sectionId).classList.remove('hidden');
+
+    // تحديث الزر النشط
+    document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
